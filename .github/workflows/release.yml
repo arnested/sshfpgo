@@ -13,6 +13,8 @@ permissions:
 
 jobs:
   release:
+    # workflow_run fires on every completed run, also a failed one.
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
