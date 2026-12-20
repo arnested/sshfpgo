@@ -23,3 +23,15 @@ jobs:
           testArguments: -race -cover -covermode=atomic -coverprofile=coverage.txt ./...
       - name: Upload coverage report to Codecov
         uses: codecov/codecov-action@v7
+
+  nilaway:
+    name: Nilaway
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Run nilaway
+        run: go tool nilaway ./...
