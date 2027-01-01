@@ -1,6 +1,6 @@
 module github.com/arnested/sshfpgo
 
-go 1.27.5
+go 1.28rc1
 
 require (
 	github.com/Showmax/go-fqdn v1.0.0
